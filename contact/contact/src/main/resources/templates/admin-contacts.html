@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>All Contacts (Admin)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto py-8">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-2xl font-bold text-green-700">All Contacts (Admin View)</h2>
+            <div class="flex gap-2">
+                <a th:href="@{/dashboard}" class="bg-yellow-400 text-green-900 px-4 py-2 rounded hover:bg-yellow-500 font-semibold">Go to Dashboard</a>
+                <a th:href="@{/admin/users/contacts/add}" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">Add Contact</a>
+            </div>
+        </div>
+        <table class="min-w-full bg-white rounded shadow">
+            <thead>
+                <tr>
+                    <th class="py-2 px-4 border-b">Name</th>
+                    <th class="py-2 px-4 border-b">Email</th>
+                    <th class="py-2 px-4 border-b">Phone</th>
+                    <th class="py-2 px-4 border-b">Address</th>
+                    <th class="py-2 px-4 border-b">Description</th>
+                    <th class="py-2 px-4 border-b">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="contact : ${contacts}">
+                    <td class="py-2 px-4 border-b" th:text="${contact.name}"></td>
+                    <td class="py-2 px-4 border-b" th:text="${contact.email}"></td>
+                    <td class="py-2 px-4 border-b" th:text="${contact.phone}"></td>
+                    <td class="py-2 px-4 border-b" th:text="${contact.address}"></td>
+                    <td class="py-2 px-4 border-b" th:text="${contact.description}"></td>
+                    <td class="py-2 px-4 border-b">
+                        <a th:href="@{'/admin/users/contacts/edit/' + ${contact.id}}" class="text-green-500 hover:underline mr-2">Edit</a>
+                        <form th:action="@{'/admin/users/contacts/delete/' + ${contact.id}}" method="post" class="inline">
+                            <button type="submit" class="text-red-500 hover:underline">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html> 

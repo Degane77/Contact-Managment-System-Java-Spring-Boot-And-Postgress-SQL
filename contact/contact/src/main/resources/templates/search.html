@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Contacts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto py-8">
+        <h2 class="text-2xl font-bold mb-6">Search Contacts</h2>
+        <form th:action="@{/contacts/search}" method="get" class="mb-6 flex">
+            <input type="text" name="query" placeholder="Search by name, email, or phone" class="flex-1 px-3 py-2 border rounded-l" required />
+            <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-r hover:bg-blue-600">Search</button>
+        </form>
+        <table class="min-w-full bg-white rounded shadow">
+            <thead>
+                <tr>
+                    <th class="py-2 px-4 border-b">Name</th>
+                    <th class="py-2 px-4 border-b">Email</th>
+                    <th class="py-2 px-4 border-b">Phone</th>
+                    <th class="py-2 px-4 border-b">Address</th>
+                    <th class="py-2 px-4 border-b">Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="contact : ${results}">
+                    <td class="py-2 px-4 border-b" th:text="${contact.name}"></td>
+                    <td class="py-2 px-4 border-b" th:text="${contact.email}"></td>
+                    <td class="py-2 px-4 border-b" th:text="${contact.phone}"></td>
+                    <td class="py-2 px-4 border-b" th:text="${contact.address}"></td>
+                    <td class="py-2 px-4 border-b" th:text="${contact.description}"></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="mt-4">
+            <a th:href="@{/contacts}" class="text-blue-500 hover:underline">Back to Contacts</a>
+        </div>
+    </div>
+</body>
+</html> 
